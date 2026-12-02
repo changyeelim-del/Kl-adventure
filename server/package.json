@@ -1,0 +1,12 @@
+{
+  "name": "kl-remote-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Consent-first browser remote desktop demo",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}

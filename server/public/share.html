@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Share Screen</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card wide">
+    <h1>Share your screen</h1>
+    <p>This only starts after you select a screen/window/tab and confirm browser access.</p>
+    <div id="status" class="status">Ready</div>
+    <div class="room-row">
+      <input id="room" readonly aria-label="Room code" />
+      <button id="copy">Copy code</button>
+    </div>
+    <video id="preview" autoplay muted playsinline></video>
+    <div class="actions">
+      <button id="start">Choose and share</button>
+      <button id="stop" class="danger" disabled>Stop sharing</button>
+    </div>
+  </main>
+  <script src="share.js"></script>
+</body>
+</html>
