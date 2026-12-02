@@ -1,16 +1,17 @@
-# Kl Remote Desktop
+# KL Remote Desktop
 
-A consent-first browser remote desktop demo. It uses WebRTC for peer-to-peer screen sharing and requires the sharing device to approve access by starting capture in that browser tab.
+A consent-first browser screen-sharing demo. The person sharing must explicitly choose a screen, window, or tab in the browser. This demo supports viewing only; it does not provide remote keyboard or mouse control.
 
-## Features
+## Start it on Windows without opening Command Prompt
 
-- Explicit screen-capture consent in the browser
-- One-time generated viewer room code
-- WebRTC peer-to-peer video transport
-- Simple status and connection controls
-- No screen data stored by the application
+1. Install [Node.js LTS](https://nodejs.org/) once if it is not already installed.
+2. Double-click `Start KL Remote Desktop.vbs` in the project folder. On first launch, it installs the project dependencies automatically in the background.
+3. Use the **Share a screen** or **View a screen** page in the browser that opens.
+4. When finished, double-click `Stop KL Remote Desktop.vbs`.
 
-## Run locally
+The scripts are in this repository's top-level folder, beside the `server` folder. Keep the project folder in place while using the app.
+
+## Start it from a terminal instead
 
 ```bash
 cd server
@@ -18,10 +19,11 @@ npm install
 npm start
 ```
 
-Open `https://localhost:3000/share.html` on the device that is sharing its screen, then open `https://localhost:3000/view.html` on the viewer.
+Then open `http://localhost:3000`.
 
-> Browser screen capture is not available on every browser or when served insecurely. Use HTTPS or localhost.
+## Notes
 
-## Safety
-
-This project intentionally does not include silent capture, hidden session access, credential harvesting, or persistent remote control. Screen sharing stops immediately when the tab/browser capture is revoked.
+- Browser screen capture requires your explicit approval and generally requires HTTPS or localhost.
+- `localhost` is for testing on the same computer. Using this with another device requires hosting the app on a reachable HTTPS address and configuring network access.
+- Screen contents are sent peer-to-peer with WebRTC; the signaling server relays connection setup messages, not the video stream.
+- This project intentionally does not include silent capture, hidden access, credential collection, or persistent remote control.
